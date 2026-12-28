@@ -193,6 +193,28 @@ def test_quota_gate():
             )
 
 
+@pytest.mark.parametrize("phase", ["item.started", "item.completed"])
+def test_rejected_native_tool_has_fixed_label(phase):
+    events = [
+        {"type": "thread.started"},
+        {"type": "turn.started"},
+        {"type": phase, "item": {"type": "tool_call", "tool": "sensitive-name"}},
+        {"type": "item.completed", "item": {"type": "agent_message", "text": "later"}},
+        {"type": "turn.completed", "usage": {}},
+    ]
+    lines = "\n".join(map(json.dumps, events))
+    with pytest.raises(Refused, match="unexpected_activity"):
+        _parse("codex", lines)
+    assert _event_kinds(lines) == (
+        "thread.started",
+        "turn.started",
+        "tool_call",
+        "agent_message",
+        "turn.completed",
+    )
+    assert _event_kinds(lines.replace("tool_call", "sensitive-kind"))[2] == "other"
+
+
 def test_exact_render_notice_only(tmp_path):
     from aieval.access.fixtures import agent_events
 

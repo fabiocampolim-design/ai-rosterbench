@@ -24,6 +24,8 @@ scores, `-v` for configuration details and `-vv` for audit evidence.
   `rosterbench recommend state --config rosterbench.toml -v --json`.
   Report empty eligible sets. Group unions assume a perfect selector.
   Describe candidates as experiments until independently qualified.
+- Locate the three installed TOML files with `rosterbench examples`.
+  Copy a file to your workspace before editing it.
 - Use `rosterbench screen panel.toml --json` for a panel with `routes`,
   `suites`, `anchor` and `per_route`. For parameter interactions, use
   `rosterbench plan factors.toml -vv --json` with a `[factors]` table

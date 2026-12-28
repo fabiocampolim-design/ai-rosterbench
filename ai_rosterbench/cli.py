@@ -21,7 +21,7 @@ def parser():
         prog="rosterbench",
         description="Compare configurations and design new experiments offline.",
     )
-    root.add_argument("--version", action="version", version="AI RosterBench 0.1.0")
+    root.add_argument("--version", action="version", version="AI RosterBench 0.1.1")
     commands = root.add_subparsers(dest="command", required=True)
 
     # These switches belong to reports. The access and benchmark drivers retain
@@ -67,6 +67,7 @@ def parser():
 
     sub = commands.add_parser("baseline", help="export a discovery baseline to a new folder")
     sub.add_argument("directory", type=Path)
+    commands.add_parser("examples", help="print the directory of bundled quick start files")
     sub = commands.add_parser("skill", help="locate or copy the bundled Agent Skill")
     sub.add_argument(
         "--install",
@@ -221,6 +222,17 @@ def main(argv=None):
 
             status("offline MCP serving over stdio")
             create_server().run(transport="stdio")
+        elif args.command == "examples":
+            # Resolve from the installed package, never the caller's working directory.
+            package = Path(__file__).resolve().parent
+            directory = package / "examples"
+            if not directory.exists() and (package.parent / "pyproject.toml").is_file():
+                directory = package.parent / "examples"
+            files = ("factors.toml", "panel.toml", "rosterbench.toml")
+            if not all((directory / name).is_file() for name in files):
+                raise FileNotFoundError
+            print(directory)
+            status("offline examples ready", files=len(files))
         elif args.command == "skill":
             if args.install:
                 # copytree refuses an existing target, preserving any local customizations.

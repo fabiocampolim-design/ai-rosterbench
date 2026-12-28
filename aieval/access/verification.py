@@ -1,11 +1,14 @@
 """Exercise each configured option against a mock transport. Zero inference."""
 
+import json
+
 from ..diagnostics import operation
 from .configuration import Preset, parameters
 from .errors import Refused
 from .options import mapping
 
 SAMPLES = {
+    "strict_text_only": True,
     "top_p": 0.85,
     "top_k": 12,
     "temperature": 0.4,
@@ -30,6 +33,8 @@ SAMPLES = {
 
 
 def matches(plan, key, value, native):
+    if key == "strict_text_only":
+        return json.loads(plan.settings_json).get(key) is value
     if key == "timeout":
         return plan.timeout == value
     if key == "mode":

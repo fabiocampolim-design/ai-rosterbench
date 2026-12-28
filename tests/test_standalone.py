@@ -2,12 +2,27 @@
 
 import json
 import tomllib
+from pathlib import Path
 
 import pytest
 
 from ai_rosterbench import Preferences, capabilities, export_baseline, recommend, routes
 from ai_rosterbench.demo import demo_bytes
 from ai_rosterbench.reports import BASELINE
+
+
+def test_quick_start_from_an_unrelated_directory(tmp_path, monkeypatch, capsys):
+    """Run the documented offline commands in the ordinary standalone CI suite."""
+    from ai_rosterbench.cli import main
+
+    monkeypatch.chdir(tmp_path)
+    assert main(["examples"]) == 0
+    examples = Path(capsys.readouterr().out.strip())
+    assert examples.is_absolute()
+    assert main(["plan", str(examples / "factors.toml"), "-q"]) == 0
+    assert main(["screen", str(examples / "panel.toml"), "-q"]) == 0
+    assert main(["recommend", "state", "--config", str(examples / "rosterbench.toml"), "-q"]) == 0
+    assert not list(tmp_path.iterdir())
 
 
 def test_rebuild_and_check_example():
@@ -93,6 +108,8 @@ def test_library_verification_keeps_stdout_empty(tmp_path, monkeypatch, capsys):
 
     monkeypatch.setattr(assets, "DATA", tmp_path)
     monkeypatch.setattr(assets, "SOURCES", {"fixture": {"sha256": sha256(b"").hexdigest()}})
+    with pytest.raises(ValueError, match="rosterbench bench fetch"):
+        assets.asset("fixture")
     (tmp_path / "fixture").touch()
     assets.fetch()
     out, err = capsys.readouterr()

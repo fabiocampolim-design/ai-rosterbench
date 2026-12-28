@@ -7,6 +7,7 @@ from .contracts import Inspection
 from .errors import Refused
 from .guard import check_text
 from .options import body_options, requested, validate_options
+from .policy import check_text_only
 from .provenance import CONNECTOR_SHA256, VERSIONS
 from .registry import OutputMode
 
@@ -19,6 +20,7 @@ def check(ok, reason):
 
 def validate(registry, q):
     route = registry.resolve(q.route_id)
+    check_text_only(route, q)
     for wanted, actual in [
         (q.account_id, route.account.id),
         (q.provider_id, route.provider.id),

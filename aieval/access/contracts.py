@@ -23,6 +23,10 @@ from pydantic import (
 from .options import Generation
 from .registry import Effort, Frozen, OutputMode, PriceWindow
 
+# Share the model limit across direct requests, saved presets and the CLI.
+# Native agent clients do not provide this control.
+DEFAULT_MAX_TOKENS = 512
+
 
 class Controls(Frozen):
     # These flags express minimum requirements. Relaxing one never causes the
@@ -49,13 +53,14 @@ def _output_descriptor(cls):
 
 class InferenceRequest(Generation):
     route_id: str = Field(min_length=1)
+    strict_text_only: StrictBool = False
     instructions: str = Field(default="", repr=False)
     input: str = Field(min_length=1, repr=False)
     # A class carries its own validation rules. Pass the class, not an instance.
     output_type: type[BaseModel | str] = str
     mode: OutputMode | None = None
     effort: Effort | None = None
-    max_tokens: int | None = Field(default=4096, gt=0, strict=True)
+    max_tokens: int | None = Field(default=DEFAULT_MAX_TOKENS, gt=0, strict=True)
     timeout: float = Field(default=120.0, gt=0, le=3600)
     temperature: float | None = Field(default=None, strict=True, ge=0, le=2)
     top_p: float | None = Field(default=None, strict=True, gt=0, le=1)

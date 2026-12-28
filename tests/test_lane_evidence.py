@@ -2,7 +2,7 @@
 
 import asyncio
 import json
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
 import httpx2
 import pytest
@@ -74,7 +74,11 @@ def fake_cli(monkeypatch, quote, *, fault=None):
 
 
 @pytest.mark.parametrize("alias", sorted(ALIASES))
+@pytest.mark.usefixtures("expected_snapshot_warning")
 def test_each_route_binds_preflight_and_native_response(profile, alias, monkeypatch):
+    # Exercise every historical wire adapter with a synthetic pre-redirect date.
+    # Current dispatch refusals are covered separately in test_route_policy.
+    monkeypatch.setattr("aieval.access.policy.today", lambda: date(2026, 12, 14))
     a = profile
     route = a.registry.resolve(alias)
     quote, submit = stage(a, alias)

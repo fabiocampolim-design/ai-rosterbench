@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 import httpx2 as httpx
+import pytest
 from pydantic import BaseModel, ValidationError
 
 from aieval.access import (
@@ -199,6 +200,7 @@ class ExecutionTests(unittest.IsolatedAsyncioTestCase):
             guard.start()
             self.addCleanup(guard.stop)
 
+    @pytest.mark.usefixtures("expected_snapshot_warning")
     async def test_matrix(self):
         count = 0
         for route in REGISTRY.routes.values():
@@ -386,6 +388,72 @@ class ExecutionTests(unittest.IsolatedAsyncioTestCase):
         truncated = await self.modified_reply(lambda d: d.update(status="incomplete"))
         self.assertFalse(truncated.ok)
 
+    async def test_rejected_forced_choice_never_resubmits_or_changes_output_mode(self):
+        # Count SDK submissions separately from the final adapter boundary. One
+        # local preview precedes the simulated exchange and never hits a provider.
+        for detail in (
+            {"param": "tool_choice", "message": "synthetic refusal"},
+            {"message": 'only "auto" is supported for tool_choice'},
+        ):
+            sdk, dispatch = [], []
+            original = httpx.MockTransport.handle_async_request
+
+            async def observe(transport, req, sdk=sdk, original=original):
+                sdk.append(json.loads(req.content))
+                return await original(transport, req)
+
+            async def refuse(plan, dispatch=dispatch, detail=detail):
+                dispatch.append(plan)
+                return 400, {"error": detail}
+
+            q = request(mode="tool", controls=Controls(no_tools=False))
+            with patch.object(httpx.MockTransport, "handle_async_request", observe):
+                result = await Inference(REGISTRY, simulator=refuse).run(q)
+            self.assertEqual(len(dispatch), 1)
+            self.assertEqual(sdk, [dispatch[0].payload] * 2)
+            self.assertEqual(sdk[0]["tool_choice"], "required")
+            self.assertEqual(result.error, "http_400")
+            self.assertIsNone(result.output)
+            self.assertEqual(result.activity.attempts, 1)
+            self.assertEqual(result.activity.retries, 0)
+            self.assertNotIn(detail["message"], result.model_dump_json())
+            # Chat-compatible endpoints that can downgrade a forced choice
+            # must reject this mode even before reaching the SDK.
+            for alias in ("local-qwen", "aieval-groq20"):
+                with self.assertRaises(Refused):
+                    await Inference(REGISTRY, simulator=refuse).run(
+                        request(route_id=alias, mode="tool", controls=Controls(no_tools=False))
+                    )
+            self.assertEqual(len(dispatch), 1)
+
+    async def test_second_sdk_request_is_stopped_at_transport(self):
+        from aieval.access import engine
+
+        q = request(mode="tool", controls=Controls(no_tools=False))
+        plan = await Inference(REGISTRY).preview(q)
+        delivered = []
+        rejected = []
+
+        async def refuse(captured):
+            delivered.append(captured)
+            return 400, {"error": {"param": "tool_choice", "message": "unsupported"}}
+
+        async def resubmit(route, req, client):
+            # Simulate an SDK which ignores the request budget after a rejection.
+            await client.post(plan.endpoint, content=plan.raw_body)
+            try:
+                await client.post(plan.endpoint, json=plan.payload | {"tool_choice": "auto"})
+            except Refused:
+                rejected.append(True)
+                raise
+
+        with patch.object(engine, "invoke", resubmit):
+            result = await Inference(REGISTRY, simulator=refuse).run(q)
+        self.assertEqual(rejected, [True, True])
+        self.assertEqual(delivered, [plan])
+        self.assertEqual(result.error, "http_400")
+        self.assertFalse(result.ok)
+
     async def test_no_resends(self):
         for code in (401, 429, 500):
             calls = []
@@ -406,6 +474,7 @@ class ExecutionTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(r.ok)
         self.assertEqual(r.activity.retries, 0)
 
+    @pytest.mark.usefixtures("expected_snapshot_warning")
     async def test_every_selectable_effort(self):
         # Exercise every effort offered by an HTTP adapter. Schema generation
         # without instructions is a useful separate case for prompted output.

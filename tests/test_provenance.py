@@ -35,6 +35,27 @@ def test_every_receipt_names_implementation_and_effective_configuration(tmp_path
         assert old.connector_sha256 is None and old.reported_effort is None
 
 
+def test_dependency_change_alone_invalidates_the_quote(tmp_path, monkeypatch):
+    from aieval.access import inspection
+
+    access = Access(tmp_path)
+    req = access.request("local-qwen", "synthetic")
+
+    def quote():
+        return asyncio.run(access.prepare(req, budget="fixture", operation="once"))
+
+    current = quote()
+    versions = dict(inspection.VERSIONS)
+    assert versions["pydantic-ai-slim"] != "2.70.0"
+    versions["pydantic-ai-slim"] = "2.70.0"
+    monkeypatch.setattr(inspection, "VERSIONS", tuple(versions.items()))
+    previous = quote()
+    assert current.inspection.raw_body == previous.inspection.raw_body
+    assert current.inspection.fingerprint != previous.inspection.fingerprint
+    assert current.approval != previous.approval
+    assert not access.ledger.path.exists()
+
+
 def test_price_only_change_keeps_route_identity_but_requires_new_approval():
     rate = dict(source="https://example.org", valid_from="2027-01-01", valid_until="2027-01-02")
     left, right = [

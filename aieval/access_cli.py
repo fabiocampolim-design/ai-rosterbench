@@ -251,6 +251,7 @@ def print_answer(value):
 
 async def interact(access, args, text):
     from .access import Access, Connector, local_server
+    from .access.policy import lifecycle, tool_prevention
 
     route = access.registry.resolve(args.route)
     action = args.operation
@@ -271,6 +272,8 @@ async def interact(access, args, text):
             route=route.id,
             kind=route.kind,
             visibility=plan.visibility,
+            tool_prevention=tool_prevention(route),
+            lifecycle=lifecycle(route),
             model=plan.model,
             account=plan.account_id,
             lane=plan.lane,
@@ -373,6 +376,7 @@ def surfaces(access, as_json=False):
 
 
 def menu(access, filters):
+    from .access.contracts import DEFAULT_MAX_TOKENS
     from .access.status import routes
 
     rows = list(routes(access, **filters))
@@ -446,7 +450,7 @@ def menu(access, filters):
                     continue
                 argv += ["--effort", effort]
         if row["kind"] != "agent_cli":
-            n = input("Maximum output tokens [512] > ").strip()
+            n = input(f"Maximum output tokens [{DEFAULT_MAX_TOKENS}] > ").strip()
             if n:
                 if not n.isdecimal():
                     print("Use a positive token count")

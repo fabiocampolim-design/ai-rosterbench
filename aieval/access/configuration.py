@@ -51,6 +51,8 @@ def parameters(route):
     fields = mapping(route)
     if route.protocol != "unavailable":
         fields["timeout"] = "client"
+        if route.isolated:
+            fields["strict_text_only"] = "preflight"
         if not agent:
             fields.update(
                 mode="output adapter", identity="identity policy", output_fields="Pydantic schema"
@@ -82,7 +84,8 @@ def parameters(route):
             info["maximum"] = 1
         if key == "max_tokens":
             info.update(
-                cli_default=512, managed_maximum=8192 if route.kind == "remote_api" else None
+                cli_default=info["default"],
+                managed_maximum=8192 if route.kind == "remote_api" else None,
             )
         if key == "history":
             info.update(default=[], items={"role": ["user", "assistant"], "content": "string"})
@@ -100,6 +103,7 @@ def parameters(route):
             "reasoning_summary",
             "history",
             "max_tokens",
+            "strict_text_only",
             "instructions",
         ):
             if key not in rows:
@@ -203,7 +207,7 @@ def normalized(route, settings, native):
     if opts.keys() & settings.keys():
         raise Refused("Duplicate native and unified settings")
     opts.update(settings)
-    allowed = set(mapping(route)) | {"timeout"}
+    allowed = set(mapping(route)) | {"timeout", "strict_text_only"}
     if not route.lane.program:
         allowed.update(["identity", "mode", "output_fields", "history"])
     if opts.keys() - allowed or any(v is None for v in opts.values()):

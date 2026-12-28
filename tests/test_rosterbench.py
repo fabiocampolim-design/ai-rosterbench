@@ -115,6 +115,16 @@ def test_sparse_design_and_explicit_eligibility():
 
 
 def test_cli_and_skill_export(tmp_path, capsys):
+    from pathlib import Path
+
+    assert main(["examples"]) == 0
+    output = capsys.readouterr()
+    examples = Path(output.out.strip())
+    assert examples.is_absolute() and "offline" in output.err
+    assert main(["plan", str(examples / "factors.toml"), "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["covered"] == 40
+    assert main(["screen", str(examples / "panel.toml"), "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["selected"] == 8
     for command in ("access", "bench"):
         with pytest.raises(SystemExit) as help_exit:
             main([command, "--help"])

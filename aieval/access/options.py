@@ -169,6 +169,8 @@ def native_options(r, values):
 
 def requested(q):
     values = {}
+    if q.strict_text_only:
+        values["strict_text_only"] = True
     for key in (
         *Generation.model_fields,
         "temperature",

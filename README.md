@@ -1,6 +1,6 @@
 # AI RosterBench
 
-[![Release 0.1.0](https://img.shields.io/badge/release-v0.1.0-176b5e)](CHANGELOG.md)
+[![Version 0.1.1](https://img.shields.io/badge/version-0.1.1-176b5e)](CHANGELOG.md)
 [![Python 3.14](https://img.shields.io/badge/Python-3.14-306998)](#install-from-a-source-checkout)
 [![Tested on Linux](https://img.shields.io/badge/tested_on-Linux-46536b)](CONTRIBUTING.md)
 [![Offline quick start](https://img.shields.io/badge/quick_start-offline-087c68)](#try-a-first-comparison)
@@ -32,16 +32,18 @@ The examples in the quick start need no provider credentials.
 ## Try a first comparison
 
 On Linux with Python 3.14, [install from source](#install-from-a-source-checkout)
-and run these commands from the checkout.
+or install the packaged wheel. This revision includes three example
+files. Run these commands from any directory.
 
 ```sh
 rosterbench capabilities state
-rosterbench screen examples/panel.toml -q
-rosterbench plan examples/factors.toml -q
+examples="$(rosterbench examples)"
+rosterbench screen "$examples/panel.toml" -q
+rosterbench plan "$examples/factors.toml" -q
 ```
 
-The first command shows **synthetic** scores for fictional participants. The
-second proposes eight route and suite assignments. The third selects six
+The first command shows **synthetic** scores for fictional participants.
+The screen proposes eight route and suite assignments. The plan selects six
 scenarios from 32 possibilities. Together they cover every pair of factor
 values in the [example design](examples/factors.toml).
 
@@ -76,14 +78,34 @@ With uv, run `uv sync --locked` and then `.venv/bin/rosterbench --help`.
 For development, use `uv sync --locked --all-extras` and
 `.venv/bin/python -m pytest -q` in the standalone checkout.
 
-The GitHub release includes a wheel, source archive, offline Git bundle
-and `SHA256SUMS`. Download all four assets to one directory and run
+The GitHub release includes a wheel, a `.tar.gz` source distribution
+and `SHA256SUMS`. Download these three files to one directory and run
 `sha256sum --check SHA256SUMS` there. For a standalone install, run
-`python -m pip install ai_rosterbench-0.1.0-py3-none-any.whl`.
-For the examples and source history, run `git clone ai-rosterbench.bundle ai-rosterbench`.
+`python -m pip install ai_rosterbench-0.1.1-py3-none-any.whl`.
+The wheel includes the examples. For the full Git history, clone the
+repository using the URL under **Code** on GitHub.
 The `python -m ai_rosterbench` launcher works without a console script on PATH.
 Use a clean environment. The distribution supplies the legacy `aieval` namespace
 for compatibility, so avoid installing a second package that owns that name.
+
+For v0.1.0, set `examples` to the absolute path of the source archive's
+`examples/` directory instead of running `rosterbench examples`.
+The command is available starting in 0.1.1.
+
+The optional `bench` dependencies include `langdetect` 1.0.9 for grading.
+Our locked install builds it from a source archive. A binary-only install
+needs a separately prepared wheel for this dependency. On a build machine
+that allows source builds, prepare and review the wheel before using it
+on a binary-only system. Core and MCP installs do not need this dependency.
+
+With a reviewed `langdetect` wheel in `wheelhouse/`, install both extras
+in a clean virtual environment using only binary packages.
+
+```sh
+uv pip install --only-binary :all: --find-links wheelhouse \
+  'ai_rosterbench-0.1.1-py3-none-any.whl[bench,mcp]'
+uv pip check
+```
 
 Python 3.14 on Linux is the tested platform. The full runner uses POSIX file locks.
 Subscription client isolation and code execution require Linux, Bubblewrap and
@@ -117,7 +139,7 @@ private. Progress messages cannot substitute for the audit records.
 ```sh
 rosterbench routes --provider google -v
 rosterbench capabilities python --json
-rosterbench recommend state --config examples/rosterbench.toml -v
+rosterbench recommend state --config "$examples/rosterbench.toml" -v
 rosterbench baseline my-baseline
 ```
 
@@ -127,7 +149,7 @@ An existing destination is never overwritten.
 
 ## Interpret recommendations
 
-The standalone 0.1.0 baseline uses **invented outcomes**. All participants
+The standalone baseline uses **invented outcomes**. All participants
 have a `demo-` prefix. You can compare them, change preferences and inspect
 the resulting priority order. The real route catalog is separate. The
 demonstration returns `status = "synthetic"`, `next_test = null`, no
@@ -232,7 +254,7 @@ planning or rehearsal.
 ```sh
 rosterbench bench list
 rosterbench bench fetch
-rosterbench rehearse examples/panel.toml --simulator local-qwen --cases 2 -v
+rosterbench rehearse "$examples/panel.toml" --simulator local-qwen --cases 2 -v
 rosterbench bench campaign --help
 ```
 
@@ -247,7 +269,66 @@ The full runner also supports persistent campaigns, replay, independent scoring
 and comparisons. Use `from ai_rosterbench.api import evaluate, evaluate_agent`
 for callback-based evaluation. Keep held-out cases separate from development.
 
+### Ordered custom assignments
+
+The built-in campaign planner accepts catalog suites. An operator with
+the benchmark dependencies can use the [offline composition test](tests/test_custom_study.py)
+to see how a custom single-turn study works with the lower-level Python API.
+
+1. Freeze the ordered list of unique case, condition and trial IDs. Supply
+   it as `catalog.Suite.cases` with one runner trial per ID. Pin materials,
+   grader revision, route and settings. Keep the keys in the operator process.
+2. Prepare one exact request per assignment with Managed Access. Keep the
+   budget and operation ID with the quote. The test uses synthetic approvals
+   and a fake transport. A real operator must independently review each
+   payload and quote, approve retention and supply each exact approval.
+3. Use `runner.run` with a private directory and a progress callback. For
+   real operations set `mode` to `managed`. Link each result to its ledger
+   receipt, verify the capture and stop dispatch on refusal, uncertain
+   delivery or grading failure. Preserve all remaining slots as unattempted.
+4. Check the sealed order, receipts, lifecycle events and any unresolved
+   operations before further work. The ledger retains usage and reservation
+   details separately from final charges. A failed grade can still incur cost.
+
+This pattern covers single-turn custom cases. It provides no isolated
+participant Python interpreter or automatic feedback loop. A trusted
+workflow handler has host permissions. Never pass participant code to it.
+
+## Route eligibility
+
+Use `rosterbench routes -v --json` to see each model, lifecycle notice
+and evidence about tool prevention. A missing notice leaves availability
+unknown. Check the [catalog review](docs/catalog.md) before a new study.
+The connector blocks live use from the UTC date of a confirmed shutdown
+or redirect. It never selects a substitute. Offline preview, simulation
+and historical IDs remain available.
+
+For studies requiring text only, use `--strict-text-only` on each access
+request or pass `strict_text_only=True` to `Access.request`. The flag
+is included in the approval fingerprint. This example stays offline.
+
+```sh
+printf 'Name a color.' | rosterbench access preview local-qwen --strict-text-only
+```
+
+| Tool prevention | Evidence for a text-only request |
+|---|---|
+| `request_enforced` | The connector checks the serialized request for tools and rules out subagents under its route contract. Only this level passes strict preflight. |
+| `detection_only` | A client may still select a tool. Observed activity causes rejection. |
+| `client_declared` | A native client declares restricted tools. Its internal behavior cannot be verified before launch. |
+| `unverified` | Evidence is insufficient. |
+
+Both current native clients are ineligible in strict mode. A rejected
+`tool_call` establishes activity without proving execution or effects.
+The checks govern the caller's request. They cannot certify a provider's
+internal behavior. The optional workflow broker is a separate operation.
+
 ## Managed access
+
+In this source revision, model requests default to 512 output tokens in
+both Python and the CLI. The v0.1.0 wheel used 4,096 in Python. For a
+matched comparison specify the same `max_tokens` and `--max-tokens`.
+Native agent turns have no equivalent limit. Requote after any change.
 
 **The following examples are offline.** Other operations, including
 catalog refresh, account checks and sends, can contact providers.

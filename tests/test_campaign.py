@@ -379,6 +379,7 @@ def test_synthetic_attempts_and_unmatched_protocols_cannot_be_compared(project):
         stats.compare((first, rows), (second, rows))
 
 
+@pytest.mark.usefixtures("expected_snapshot_warning")
 def test_oversize_warning_visible_even_when_an_offline_fixture_was_graded(project, monkeypatch):
     root, a = project
     monkeypatch.setattr(
@@ -460,6 +461,7 @@ def test_length_stops_and_cost_coverage_are_visible(project, monkeypatch):
     assert campaign.verify_links(root, a) == 1
 
 
+@pytest.mark.usefixtures("expected_snapshot_warning")
 def test_long_history_only_affects_explicit_interactive_cells(project, monkeypatch):
     root, a = project
     import aieval.access.status as status

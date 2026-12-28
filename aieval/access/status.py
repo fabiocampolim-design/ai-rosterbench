@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from .local import PIN
+from .policy import lifecycle, tool_prevention
 
 
 def snapshot(access):
@@ -44,7 +45,10 @@ def routes(access, **filters):
         price = r.account.price_on(r.configured_model, day)
         if price and not price.source:
             price = None
-        if r.protocol == "unavailable":
+        notice = lifecycle(r)
+        if notice and notice["blocked"]:
+            ready = "lifecycle blocked"
+        elif r.protocol == "unavailable":
             ready = "no adapter"
         elif r.lane.program:
             name = r.lane.program.executable
@@ -76,6 +80,8 @@ def routes(access, **filters):
             ready = "configured"
         yield dict(
             route=r.id,
+            tool_prevention=tool_prevention(r),
+            lifecycle=notice,
             kind=r.kind,
             developer=r.model.developer.id,
             model=r.model.id,

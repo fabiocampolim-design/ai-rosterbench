@@ -93,6 +93,26 @@ def test_controls_and_native_contracts(tmp_path):
     )
 
 
+@pytest.mark.parametrize("limit", [None, 4096])
+def test_matching_model_limits_and_fingerprints(tmp_path, monkeypatch, capsys, limit):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sys.stdin", io.StringIO("example"))
+    argv = ["preview", "local-qwen"]
+    options = {}
+    if limit is not None:
+        argv += ["--max-tokens", str(limit)]
+        options["max_tokens"] = limit
+    assert access_cli.main(argv) == 0
+    cli = json.loads(capsys.readouterr().out)
+    access = Access()
+    plan = preview(access, "local-qwen", **options)
+    assert plan.max_tokens == (limit or 512)
+    assert cli["fingerprint"] == plan.fingerprint
+    data = parameters(access.registry.resolve("local-qwen"))["options"]["max_tokens"]
+    assert data["default"] == data["cli_default"] == 512
+    assert access.request("gpt-6-luna", "example").for_inspection().max_tokens is None
+
+
 def test_presets_cli(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr("sys.stdin", io.StringIO("private question"))

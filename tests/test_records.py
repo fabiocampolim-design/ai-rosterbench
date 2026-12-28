@@ -12,6 +12,7 @@ from aieval.access import Access, Connector, InferenceRequest, Refused
 
 
 @pytest.mark.parametrize("alias", ["local-qwen", "aieval-openai41", "gpt-6-luna", "claude-sonnet"])
+@pytest.mark.usefixtures("expected_snapshot_warning")
 def test_preview_survives_request_json_roundtrip(tmp_path, alias):
     a = Access(tmp_path)
     q = a.request(alias, "test\nα")

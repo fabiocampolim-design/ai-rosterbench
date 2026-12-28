@@ -66,6 +66,7 @@ def paired_coverage(baseline, candidate) -> dict:
 def routes(provider: str | None = None, *, verbosity: int = 1) -> dict:
     """List packaged route definitions. Availability and current prices are unknown."""
     from aieval.access import load_registry
+    from aieval.access.policy import lifecycle, tool_prevention
 
     level = detail(verbosity)
     registry = load_registry()  # The packaged registry contains no credential bindings.
@@ -77,6 +78,7 @@ def routes(provider: str | None = None, *, verbosity: int = 1) -> dict:
             row = dict(alias=route.id, provider=route.provider.id, kind=route.kind.value)
             if level >= 2:
                 row.update(model=route.remote_model_id, protocol=route.protocol)
+                row.update(tool_prevention=tool_prevention(route), lifecycle=lifecycle(route))
             if level >= 3:
                 row.update(
                     deployment=route.deployment.id,

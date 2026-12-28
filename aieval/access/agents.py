@@ -6,7 +6,7 @@ from hashlib import sha256
 from time import monotonic
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, StrictBool
 
 from ..evidence import decode
 from .contracts import Controls, InferenceRequest, Inspection, Provenance, Timing, Usage
@@ -22,6 +22,7 @@ class AgentRequest(Frozen):
     """One text turn in a fresh CLI process. Internal provider calls remain opaque."""
 
     route_id: str
+    strict_text_only: StrictBool = False
     input: str = Field(min_length=1, repr=False)
     instructions: str = Field(default="", repr=False)
     verbosity: Literal["low", "medium", "high"] | None = None
@@ -165,6 +166,7 @@ def _event_kinds(lines):
         "plan",
         "reasoning",
         "command_execution",
+        "tool_call",  # Activity only. Never copy tool names, arguments or an inferred effect.
         "file_change",
         "mcp_tool_call",
         "web_search",

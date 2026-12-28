@@ -84,6 +84,12 @@ def add_commands(actions):
 
 
 def add_options(sub):
+    sub.add_argument(
+        "--strict-text-only",
+        action="store_true",
+        default=None,
+        help="require a verified text-only request before dispatch",
+    )
     sub.add_argument("--preset", help="JSON/TOML file or @name")
     sub.add_argument(
         "--set", action="append", default=[], metavar="NAME=JSON", help="repeatable managed setting"
@@ -139,6 +145,7 @@ def parse_entries(entries):
 def command_preset(access, args):
     from .access import Refused
     from .access.configuration import Preset, load_preset
+    from .access.contracts import DEFAULT_MAX_TOKENS
     from .access.options import Generation
     from .access.registry import _unique
 
@@ -146,6 +153,7 @@ def command_preset(access, args):
     native = parse_entries(args.native)
     for k in (
         *Generation.model_fields,
+        "strict_text_only",
         "effort",
         "max_tokens",
         "temperature",
@@ -175,7 +183,7 @@ def command_preset(access, args):
         from .access.options import native_options
 
         if "max_tokens" not in native_options(access.registry.resolve(args.route), native):
-            settings["max_tokens"] = 512
+            settings["max_tokens"] = DEFAULT_MAX_TOKENS
     return Preset(
         version=1,
         route=args.route,

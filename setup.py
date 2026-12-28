@@ -13,6 +13,11 @@ class BuildWithPins(build_py):
         self.mkpath(str(target))
         for filename in ("sources.json", "uv.lock"):
             self.copy_file(filename, str(target / filename))
+        # Copy only the reviewed quick start files, never local experiments.
+        examples = Path(self.build_lib) / "ai_rosterbench" / "examples"
+        self.mkpath(str(examples))
+        for filename in ("factors.toml", "panel.toml", "rosterbench.toml"):
+            self.copy_file(str(Path("examples") / filename), str(examples / filename))
 
 
 # Store neutral ownership in the POSIX source archive, never the builder's account.

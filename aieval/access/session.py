@@ -21,6 +21,7 @@ from .engine import result_counts
 from .errors import Refused
 from .ledger import DISPATCHERS, Ledger, label
 from .options import native_options, requested
+from .policy import check_live, check_text_only
 from .quota import check_plan, runtime
 from .registry import Effort, PriceWindow, load_registry
 from .traffic import CLIENT_POLICY, POLICY, Capture, ClientCapture, _private, request_headers
@@ -214,6 +215,8 @@ class Access:
         ):
             raise Refused("Extended history requires an interactive campaign operation")
         route = self.registry.resolve(request.route_id)
+        check_text_only(route, request)
+        check_live(route)
         if route.protocol == "unavailable":
             raise Refused("No qualified adapter")
         if route.kind == "remote_api":

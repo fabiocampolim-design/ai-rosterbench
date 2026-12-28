@@ -7,6 +7,20 @@ from ipaddress import ip_address
 import pytest
 
 
+@pytest.fixture
+def expected_snapshot_warning(request):
+    """Demand the precise retirement warning only in tests covering the old snapshot."""
+    from pydantic_ai.exceptions import DeprecatedModelWarning
+
+    params = getattr(getattr(request.node, "callspec", None), "params", {})
+    if params.get("alias", "aieval-openai41") != "aieval-openai41":
+        yield
+        return
+    # pytest re-emits unrelated warnings. Nothing is filtered in production.
+    with pytest.warns(DeprecatedModelWarning, match=r"openai:gpt-4\.1-mini-2025-04-14.*2027-01-14"):
+        yield
+
+
 def _loopback(host):
     try:
         return ip_address(host).is_loopback

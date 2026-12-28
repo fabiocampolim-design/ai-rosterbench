@@ -1,6 +1,6 @@
 [project]
 name = "ai-rosterbench"
-version = "0.1.0"
+version = "0.1.1"
 description = "Compare AI configurations, plan experiments and manage model and agent access"
 keywords = ["model-evaluation", "agent-benchmarks", "experimental-design", "reproducibility", "mcp"]
 classifiers = [

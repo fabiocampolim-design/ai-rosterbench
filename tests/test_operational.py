@@ -6,6 +6,7 @@ import multiprocessing
 import os
 import sqlite3
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import closing
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from decimal import localcontext
@@ -213,7 +214,7 @@ def test_reservation_calculation_is_independent_of_decimal_precision():
 def test_all_inspection_is_read_only_even_on_a_legacy_ledger(account):
     a, _, quote = account
     a.ledger.reserve(quote)
-    with sqlite3.connect(a.ledger.path) as db:
+    with closing(sqlite3.connect(a.ledger.path)) as db:
         assert not db.execute("SELECT 1 FROM sqlite_master WHERE name='annotations'").fetchall()
 
     os.utime(a.ledger.path, (123456, 123456))

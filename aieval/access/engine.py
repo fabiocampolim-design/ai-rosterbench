@@ -13,6 +13,7 @@ from .contracts import InferenceRequest, Inspection, Result, Timing
 from .credentials import CredentialManager
 from .errors import Refused
 from .inspection import inspection, validate
+from .policy import check_live
 from .receipts import receipt
 from .registry import Registry
 from .traffic import MAX_RESPONSE, check_body, diagnostics, request_headers
@@ -107,6 +108,7 @@ class Inference:
         if route.lane.program:
             raise Refused("Use an explicit AgentRequest with Connector for a subscription client")
         if self._simulate is None:
+            check_live(route)
             self._consume(plan)
             if (
                 self._requires_reference
@@ -215,6 +217,7 @@ class Inference:
                 # authentication or preflight fails before an actual POST.
                 def mark_attempt():
                     nonlocal attempts
+                    check_live(route)
                     if self._on_dispatch:
                         self._on_dispatch()
                     attempts = 1

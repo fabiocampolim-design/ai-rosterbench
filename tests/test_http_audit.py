@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+from contextlib import closing
 from datetime import UTC, datetime
 from hashlib import sha256
 from types import SimpleNamespace
@@ -430,7 +431,7 @@ def test_legacy_event_read_is_nonmutating(tmp_path):
 
     ledger = Ledger(tmp_path)
     ledger.path.touch(mode=0o600)
-    with sqlite3.connect(ledger.path) as db:
+    with closing(sqlite3.connect(ledger.path)) as db, db:
         db.execute("CREATE TABLE historic(id INTEGER PRIMARY KEY)")
     before = ledger.path.read_bytes()
     assert ledger.events() == []

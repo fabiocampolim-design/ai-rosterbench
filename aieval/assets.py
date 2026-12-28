@@ -27,7 +27,7 @@ def checked(path, digest):
 def asset(name):
     path = DATA / name
     if not path.is_file():
-        raise ValueError(f"Missing {name}. Run python -m aieval fetch first.")
+        raise ValueError(f"Missing {name}. Review rosterbench bench fetch before downloading.")
     return checked(path, SOURCES[name]["sha256"])
 
 

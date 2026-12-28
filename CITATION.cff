@@ -4,7 +4,7 @@ title: AI RosterBench
 type: software
 authors:
   - name: AI RosterBench contributors
-version: "0.1.0"
+version: "0.1.1"
 date-released: "2026-12-28"
 license: Apache-2.0
 abstract: "A Python toolkit for comparing model and agent workflows, designing evaluation panels and preserving evidence for reproducible scoring."
