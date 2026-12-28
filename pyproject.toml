@@ -27,7 +27,7 @@ aieval = "aieval.cli:entry"
 # The core does not download data, install NLP libraries or start a server.
 [project.optional-dependencies]
 bench = ["absl-py", "immutabledict", "langdetect", "nltk>=3.9.2"]
-mcp = ["mcp==2.3.0"]
+mcp = ["mcp==2.4.1"]
 
 [dependency-groups]
 dev = ["pytest>=9", "ruff"]
