@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: Apache-2.0
+# Managed lanes and fixed text-only arguments.
+env_remove = ["CLAUDECODE", "CLAUDE_CODE_*", "CLAUDE_PID", "CLAUDE_EFFORT", "ANTHROPIC_*", "OPENAI_*", "OTEL_*", "*_API_KEY"]
+
+[lanes]
+
+[lanes.api]
+driver = "pydantic-ai"
+credentials = "keyring"
+billing = "per-token"
+answer_tools = ["final_result*"]
+subagent_tools = []
+web_tools = ["web_search*", "web_fetch*"]
+file_tools = ["read_file*"]
+checked = "Catalog defaults only. Verify the installed client before use."
+
+[lanes.api.args]
+none = []
+
+[lanes.api.can]
+efforts = ["low", "medium", "high", "xhigh", "max"]
+shows_tool_use = true
+shows_model = true
+shows_finish_reason = true
+tools_left = []
+fails_closed = []
+subagents = "impossible"
+
+[lanes.claude-cli]
+driver = "claude-code"
+program = "claude"
+credentials = "cli-login"
+billing = "plan"
+price_list = "anthropic"
+answer_tools = ["StructuredOutput"]
+subagent_tools = ["Agent", "Task"]
+web_tools = ["WebSearch", "WebFetch", "web_search*", "web_fetch*"]
+file_tools = ["Read", "Grep", "Glob"]
+checked = "Catalog defaults only. Verify the installed client before use."
+
+[lanes.claude-cli.env_set]
+CLAUDE_CODE_DISABLE_CLAUDE_MDS = "1"
+CLAUDE_CODE_DISABLE_AUTO_MEMORY = "1"
+
+[lanes.claude-cli.args]
+none = ["--safe-mode", "--restricted", "--disable-slash-commands", "--tools", "", "--no-session-persistence", "--strict-mcp-config", "--setting-sources", ""]
+
+[lanes.claude-cli.can]
+efforts = ["low", "medium", "high", "xhigh", "max"]
+shows_tool_use = true
+shows_model = true
+shows_finish_reason = true
+tools_left = []
+fails_closed = []
+subagents = "impossible"
+
+[lanes.codex-cli]
+driver = "codex-exec"
+program = "codex"
+credentials = "cli-login"
+billing = "plan"
+price_list = "openai"
+answer_tools = []
+subagent_tools = ["collab_tool_call*", "*spawn_agent*"]
+web_tools = ["web_search*"]
+file_tools = []
+checked = "Catalog defaults only. Verify the installed client before use."
+
+[lanes.codex-cli.args]
+none = ["--no-read-memories", "--no-subagents", "-c", "forced_login_method=\"chatgpt\"", "-s", "read-only", "--skip-git-repo-check", "--ephemeral", "--ignore-user-config", "--ignore-rules", "--web-search", "disabled", "--disable", "shell_tool", "--disable", "unified_exec", "--disable", "plugins", "--disable", "apps", "--disable", "hooks", "--disable", "browser_use", "--disable", "computer_use", "--disable", "image_generation", "--disable", "view_image", "--disable", "sleep_tool", "--disable", "goals", "--disable", "multi_agent", "--disable", "multi_agent_v2", "--disable", "code_mode", "--disable", "code_mode_host", "--disable", "js_repl", "--disable", "tool_search", "--disable", "tool_suggest", "--disable", "skill_search"]
+
+[lanes.codex-cli.can]
+efforts = ["low", "medium", "high", "xhigh", "max"]
+shows_tool_use = true
+shows_model = false
+shows_finish_reason = false
+tools_left = ["exec", "wait", "request_user_input", "request_user_input_async", "spawn_agent", "send_message", "followup_task", "interrupt_agent", "list_agents", "wait_agent"]
+fails_closed = ["exec"]
+subagents = "possible"
+
+[lanes.loopback]
+driver = "llama.cpp"
+credentials = "none"
+billing = "local"
+checked = "Catalog defaults only. Verify the installed client before use."
+
+[lanes.loopback.args]
+none = []
+
+[lanes.loopback.can]
+efforts = []
+shows_tool_use = true
+shows_model = true
+shows_finish_reason = true
+tools_left = []
+subagents = "impossible"

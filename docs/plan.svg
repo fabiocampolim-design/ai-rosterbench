@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 468" role="img" aria-labelledby="name desc">
+  <title id="name">AI RosterBench · Pairwise experiment plan</title>
+  <desc id="desc">Of 32 possible scenarios, six cover all 40 pairs of values. The five factors are complexity, evidence, consistency, wording and variant. These are planned inputs.</desc>
+  <rect width="980" height="468" rx="20" fill="#0d3037"/>
+  <g font-family="Inter, DejaVu Sans, sans-serif">
+    <text x="34" y="42" font-size="14" letter-spacing="2" fill="#79e5cb" font-weight="bold">EXPERIMENT DESIGN  /  OFFLINE</text>
+    <text x="32" y="89" fill="white" font-size="32" font-weight="bold">6 of 32 scenarios selected</text>
+    <text x="945" y="46" text-anchor="end" fill="#c1ddd9" font-size="15">Factor pairs covered</text>
+    <text x="945" y="87" text-anchor="end" fill="#8ef5d6" font-size="34" font-weight="bold">40 / 40</text>
+    <path d="M34 113H946" stroke="#38616a"/>
+    <g text-anchor="middle" font-size="16">
+      <text x="156" y="145" fill="#bdd5dc">Complexity</text>
+      <text x="332" y="145" fill="#bdd5dc">Evidence</text>
+      <text x="508" y="145" fill="#bdd5dc">Consistency</text>
+      <text x="684" y="145" fill="#bdd5dc">Wording</text>
+      <text x="860" y="145" fill="#bdd5dc">Variant</text>
+      <g transform="translate(0 157)">
+        <text x="46" y="24" fill="#95b7c2">01</text>
+        <rect x="73" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="156" y="24" fill="#0c2b3a">simple</text>
+        <rect x="249" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="332" y="24" fill="#0c2b3a">complete</text>
+        <rect x="425" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="508" y="24" fill="#0c2b3a">consistent</text>
+        <rect x="601" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="684" y="24" fill="#0c2b3a">direct</text>
+        <rect x="777" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="860" y="24" fill="#0c2b3a">original</text>
+      </g>
+      <g transform="translate(0 200)">
+        <text x="46" y="24" fill="#95b7c2">02</text>
+        <rect x="73" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="156" y="24" fill="#0c2b3a">simple</text>
+        <rect x="249" width="166" height="36" rx="7" fill="#ccdafe"/>
+        <text x="332" y="24" fill="#0c2b3a">incomplete</text>
+        <rect x="425" width="166" height="36" rx="7" fill="#ccdafe"/>
+        <text x="508" y="24" fill="#0c2b3a">conflict</text>
+        <rect x="601" width="166" height="36" rx="7" fill="#ccdafe"/>
+        <text x="684" y="24" fill="#0c2b3a">indirect</text>
+        <rect x="777" width="166" height="36" rx="7" fill="#ccdafe"/>
+        <text x="860" y="24" fill="#0c2b3a">modified</text>
+      </g>
+      <g transform="translate(0 243)">
+        <text x="46" y="24" fill="#95b7c2">03</text>
+        <rect x="73" width="166" height="36" rx="7" fill="#ccdafe"/>
+        <text x="156" y="24" fill="#0c2b3a">complex</text>
+        <rect x="249" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="332" y="24" fill="#0c2b3a">complete</text>
+        <rect x="425" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="508" y="24" fill="#0c2b3a">consistent</text>
+        <rect x="601" width="166" height="36" rx="7" fill="#ccdafe"/>
+        <text x="684" y="24" fill="#0c2b3a">indirect</text>
+        <rect x="777" width="166" height="36" rx="7" fill="#ccdafe"/>
+        <text x="860" y="24" fill="#0c2b3a">modified</text>
+      </g>
+      <g transform="translate(0 286)">
+        <text x="46" y="24" fill="#95b7c2">04</text>
+        <rect x="73" width="166" height="36" rx="7" fill="#ccdafe"/>
+        <text x="156" y="24" fill="#0c2b3a">complex</text>
+        <rect x="249" width="166" height="36" rx="7" fill="#ccdafe"/>
+        <text x="332" y="24" fill="#0c2b3a">incomplete</text>
+        <rect x="425" width="166" height="36" rx="7" fill="#ccdafe"/>
+        <text x="508" y="24" fill="#0c2b3a">conflict</text>
+        <rect x="601" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="684" y="24" fill="#0c2b3a">direct</text>
+        <rect x="777" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="860" y="24" fill="#0c2b3a">original</text>
+      </g>
+      <g transform="translate(0 329)">
+        <text x="46" y="24" fill="#95b7c2">05</text>
+        <rect x="73" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="156" y="24" fill="#0c2b3a">simple</text>
+        <rect x="249" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="332" y="24" fill="#0c2b3a">complete</text>
+        <rect x="425" width="166" height="36" rx="7" fill="#ccdafe"/>
+        <text x="508" y="24" fill="#0c2b3a">conflict</text>
+        <rect x="601" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="684" y="24" fill="#0c2b3a">direct</text>
+        <rect x="777" width="166" height="36" rx="7" fill="#ccdafe"/>
+        <text x="860" y="24" fill="#0c2b3a">modified</text>
+      </g>
+      <g transform="translate(0 372)">
+        <text x="46" y="24" fill="#95b7c2">06</text>
+        <rect x="73" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="156" y="24" fill="#0c2b3a">simple</text>
+        <rect x="249" width="166" height="36" rx="7" fill="#ccdafe"/>
+        <text x="332" y="24" fill="#0c2b3a">incomplete</text>
+        <rect x="425" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="508" y="24" fill="#0c2b3a">consistent</text>
+        <rect x="601" width="166" height="36" rx="7" fill="#ccdafe"/>
+        <text x="684" y="24" fill="#0c2b3a">indirect</text>
+        <rect x="777" width="166" height="36" rx="7" fill="#c0f4e3"/>
+        <text x="860" y="24" fill="#0c2b3a">original</text>
+      </g>
+    </g>
+    <text x="33" y="444" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#b1d8da">rosterbench plan examples/factors.toml -vv --json</text>
+    <text x="943" y="444" text-anchor="end" font-size="15" fill="#91e2cf">0 model calls</text>
+  </g>
+</svg>

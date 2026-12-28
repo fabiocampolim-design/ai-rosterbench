@@ -1,0 +1,27 @@
+name: Bug report
+description: Reproduce a problem with synthetic data.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Use invented examples. Keep prompts, account details, receipts, captures and credentials private. See SECURITY.md for sensitive reports.
+  - type: input
+    id: environment
+    attributes:
+      label: Version, operating system and Python version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Smallest offline reproduction
+      description: Include the command or Python snippet and made-up inputs.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed behavior
+      description: For a scoring problem, include the intended denominator and the missing or incorrect grade.
+    validations:
+      required: true

@@ -1,0 +1,741 @@
+{
+  "credentials": {},
+  "accounts": {
+    "anthropic": {
+      "provider": "anthropic",
+      "billing": "per-token",
+      "prices": [
+        {
+          "model": "anthropic:claude-haiku-4-5-20251001",
+          "per_mtok": [
+            1,
+            5
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "model": "anthropic:claude-sonnet-4-6",
+          "per_mtok": [
+            3,
+            15
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "model": "anthropic:claude-opus-5-6",
+          "per_mtok": [
+            4,
+            20
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "model": "anthropic:claude-sonnet-5-6",
+          "per_mtok": [
+            2,
+            10
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "model": "anthropic:claude-opus-5-5",
+          "per_mtok": [
+            4,
+            20
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "model": "anthropic:claude-sonnet-5-5",
+          "per_mtok": [
+            2,
+            10
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "model": "anthropic:claude-fable-5-2",
+          "per_mtok": [
+            8,
+            40
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        },
+        {
+          "model": "anthropic:claude-haiku-5-5",
+          "per_mtok": [
+            0.1,
+            0.5
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+        }
+      ],
+      "terms": [
+        "https://www.anthropic.com/legal/commercial-terms"
+      ]
+    },
+    "anthropic-plan": {
+      "provider": "anthropic",
+      "billing": "plan",
+      "terms": [
+        "https://www.anthropic.com/legal/consumer-terms",
+        "https://www.anthropic.com/legal/privacy"
+      ]
+    },
+    "openai": {
+      "provider": "openai",
+      "billing": "per-token",
+      "prices": [
+        {
+          "model": "openai:gpt-4.1-mini-2025-04-14",
+          "per_mtok": [
+            0.4,
+            1.6
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+        },
+        {
+          "model": "openai:gpt-6.3-astra",
+          "per_mtok": [
+            8,
+            40
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+        },
+        {
+          "model": "openai:gpt-6.2-astra",
+          "per_mtok": [
+            8,
+            40
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
+        },
+        {
+          "model": "openai:gpt-6.2-sol",
+          "per_mtok": [
+            2,
+            10
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+        },
+        {
+          "model": "openai:gpt-6.1-sol",
+          "per_mtok": [
+            2,
+            10
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+        },
+        {
+          "model": "openai:gpt-6-luna",
+          "per_mtok": [
+            0.1,
+            0.5
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+        },
+        {
+          "model": "openai:gpt-6.1-terra",
+          "per_mtok": [
+            1,
+            5
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
+        },
+        {
+          "model": "openai:gpt-5.4-mini-2026-03-17",
+          "per_mtok": [
+            0.75,
+            4.5
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+        }
+      ],
+      "terms": [
+        "https://openai.com/enterprise-privacy/",
+        "https://openai.com/policies/services-agreement/"
+      ]
+    },
+    "openai-plan": {
+      "provider": "openai",
+      "billing": "plan",
+      "terms": [
+        "https://openai.com/policies/row-terms-of-use/",
+        "https://help.openai.com/en/articles/7730893-data-controls-faq"
+      ]
+    },
+    "google": {
+      "provider": "google",
+      "billing": "per-token",
+      "prices": [
+        {
+          "model": "google:gemini-3.1-flash-lite",
+          "per_mtok": [
+            0.25,
+            1.5
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite"
+        },
+        {
+          "model": "google:gemini-4-neon",
+          "per_mtok": [
+            3,
+            15
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://aistudio.google.com/docs/pricing#gemini-4-neon"
+        },
+        {
+          "model": "google:gemini-4-carbon",
+          "per_mtok": [
+            4,
+            20
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://aistudio.google.com/docs/pricing#gemini-4-carbon"
+        },
+        {
+          "model": "google:gemini-4-hydrogen",
+          "per_mtok": [
+            1.5,
+            7.5
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://aistudio.google.com/docs/pricing#gemini-4-hydrogen"
+        },
+        {
+          "model": "google:gemini-3.8-flash",
+          "per_mtok": [
+            0.75,
+            3.75
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://aistudio.google.com/docs/pricing#gemini-3.8-flash"
+        },
+        {
+          "model": "google:gemini-3.5-flash-lite",
+          "per_mtok": [
+            0.3,
+            2.5
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite"
+        }
+      ],
+      "terms": [
+        "https://aistudio.google.com/docs/terms"
+      ]
+    },
+    "deepseek": {
+      "provider": "deepseek",
+      "billing": "per-token",
+      "terms": [
+        "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html",
+        "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+      ],
+      "prices": [
+        {
+          "model": "deepseek:deepseek-flash",
+          "per_mtok": [
+            0.3,
+            1.2
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://api-docs.deepseek.com/quick_start/pricing/"
+        },
+        {
+          "model": "deepseek:deepseek-v4-pro",
+          "per_mtok": [
+            1.32,
+            3.96
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://api-docs.deepseek.com/quick_start/pricing/"
+        }
+      ]
+    },
+    "moonshotai": {
+      "provider": "moonshotai",
+      "billing": "per-token",
+      "terms": [
+        "https://platform.kimi.ai/docs/agreement/modeluse"
+      ],
+      "prices": [
+        {
+          "model": "moonshotai:kimi-k3.1-pro",
+          "per_mtok": [
+            2,
+            10
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://platform.kimi.ai/docs/pricing/chat"
+        }
+      ]
+    },
+    "groq": {
+      "provider": "groq",
+      "billing": "per-token",
+      "prices": [
+        {
+          "model": "groq:openai/gpt-oss-20b",
+          "per_mtok": [
+            0.17,
+            0.36
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-20b"
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "per_mtok": [
+            0.33,
+            0.71
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        },
+        {
+          "model": "groq:qwen/qwen3.8-27b",
+          "per_mtok": [
+            0.8,
+            4
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://console.groq.com/docs/model/qwen/qwen3.8-27b"
+        }
+      ],
+      "terms": [
+        "https://console.groq.com/docs/your-data"
+      ]
+    },
+    "openrouter": {
+      "provider": "openrouter",
+      "billing": "per-token",
+      "prices": [
+        {
+          "model": "openrouter:qwen/qwen3.8-max-0902",
+          "per_mtok": [
+            2.0,
+            6.0
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://openrouter.ai/api/v1/models/user"
+        },
+        {
+          "model": "openrouter:z-ai/glm-5.3",
+          "per_mtok": [
+            0.0774,
+            1.554
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://openrouter.ai/api/v1/models/user"
+        },
+        {
+          "model": "openrouter:meta-llama/llama-4-maverick",
+          "per_mtok": [
+            0.35,
+            1.0
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://openrouter.ai/api/v1/models/user"
+        },
+        {
+          "model": "openrouter:google/gemma-4-31b-it:free",
+          "per_mtok": [
+            0.0,
+            0.0
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://openrouter.ai/api/v1/models/user"
+        }
+      ],
+      "terms": [
+        "https://openrouter.ai/privacy",
+        "https://openrouter.ai/terms",
+        "https://openrouter.ai/docs/guides/privacy/zdr"
+      ]
+    },
+    "mistral": {
+      "provider": "mistral",
+      "billing": "per-token",
+      "prices": [
+        {
+          "model": "mistral:ministral-3b-2512",
+          "per_mtok": [
+            0.1,
+            0.1
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://docs.mistral.ai/models/ministral-3-3b-25-12"
+        },
+        {
+          "model": "mistral:magistral-medium-latest",
+          "per_mtok": [
+            2,
+            5
+          ],
+          "valid_from": "2026-12-25",
+          "valid_until": "2026-12-25",
+          "source": "https://docs.mistral.ai/models/magistral-medium"
+        }
+      ],
+      "terms": [
+        "https://legal.mistral.ai/terms/commercial-terms-of-service",
+        "https://legal.mistral.ai/terms/data-processing-addendum"
+      ]
+    },
+    "local": {
+      "provider": "local",
+      "billing": "local"
+    }
+  },
+  "routes": {
+    "claude-fable": {
+      "account": "anthropic-plan",
+      "lane": "claude-cli",
+      "deployment": "anthropic/claude-fable-5-2"
+    },
+    "claude-opus": {
+      "account": "anthropic-plan",
+      "lane": "claude-cli",
+      "deployment": "anthropic/claude-opus-5-5"
+    },
+    "claude-sonnet": {
+      "account": "anthropic-plan",
+      "lane": "claude-cli",
+      "deployment": "anthropic/claude-sonnet-5-5"
+    },
+    "claude-haiku": {
+      "account": "anthropic-plan",
+      "lane": "claude-cli",
+      "deployment": "anthropic/claude-haiku-5-5"
+    },
+    "gpt-6.2-astra": {
+      "account": "openai-plan",
+      "lane": "codex-cli",
+      "deployment": "openai/gpt-6.2-astra"
+    },
+    "gpt-6.2-sol": {
+      "account": "openai-plan",
+      "lane": "codex-cli",
+      "deployment": "openai/gpt-6.2-sol"
+    },
+    "gpt-6.1-sol": {
+      "account": "openai-plan",
+      "lane": "codex-cli",
+      "deployment": "openai/gpt-6.1-sol"
+    },
+    "gpt-6.1-terra": {
+      "account": "openai-plan",
+      "lane": "codex-cli",
+      "deployment": "openai/gpt-6.1-terra"
+    },
+    "gpt-6-astra": {
+      "account": "openai-plan",
+      "lane": "codex-cli",
+      "deployment": "openai/gpt-6-astra"
+    },
+    "gpt-6-sol": {
+      "account": "openai-plan",
+      "lane": "codex-cli",
+      "deployment": "openai/gpt-6-sol"
+    },
+    "gpt-6-luna": {
+      "account": "openai-plan",
+      "lane": "codex-cli",
+      "deployment": "openai/gpt-6-luna"
+    },
+    "gpt-5.6-sol": {
+      "account": "openai-plan",
+      "lane": "codex-cli",
+      "deployment": "openai/gpt-5.6-sol"
+    },
+    "claude-fable-api": {
+      "account": "anthropic",
+      "lane": "api",
+      "deployment": "anthropic/claude-fable-5-2"
+    },
+    "claude-opus-api": {
+      "account": "anthropic",
+      "lane": "api",
+      "deployment": "anthropic/claude-opus-5-5"
+    },
+    "claude-sonnet-api": {
+      "account": "anthropic",
+      "lane": "api",
+      "deployment": "anthropic/claude-sonnet-5-5"
+    },
+    "claude-haiku-api": {
+      "account": "anthropic",
+      "lane": "api",
+      "deployment": "anthropic/claude-haiku-5-5"
+    },
+    "gpt-6.2-astra-api": {
+      "account": "openai",
+      "lane": "api",
+      "deployment": "openai/gpt-6.2-astra"
+    },
+    "gpt-6.2-sol-api": {
+      "account": "openai",
+      "lane": "api",
+      "deployment": "openai/gpt-6.2-sol"
+    },
+    "gpt-6.1-sol-api": {
+      "account": "openai",
+      "lane": "api",
+      "deployment": "openai/gpt-6.1-sol"
+    },
+    "gpt-6-luna-api": {
+      "account": "openai",
+      "lane": "api",
+      "deployment": "openai/gpt-6-luna"
+    },
+    "gemini-4-argon": {
+      "account": "google",
+      "lane": "api",
+      "can": {
+        "efforts": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "deployment": "google/gemini-4-argon"
+    },
+    "gemini-4-carbon": {
+      "account": "google",
+      "lane": "api",
+      "can": {
+        "efforts": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "deployment": "google/gemini-4-carbon"
+    },
+    "gemini-4-hydrogen": {
+      "account": "google",
+      "lane": "api",
+      "can": {
+        "efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ]
+      },
+      "deployment": "google/gemini-4-hydrogen"
+    },
+    "gemini-3.8-flash": {
+      "account": "google",
+      "lane": "api",
+      "can": {
+        "efforts": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "deployment": "google/gemini-3.8-flash"
+    },
+    "gemini-3.5-flash-lite": {
+      "account": "google",
+      "lane": "api",
+      "can": {
+        "efforts": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "deployment": "google/gemini-3.5-flash-lite"
+    },
+    "deepseek-v4-pro": {
+      "account": "deepseek",
+      "lane": "api",
+      "deployment": "deepseek/deepseek-v4-pro"
+    },
+    "deepseek-flash": {
+      "account": "deepseek",
+      "lane": "api",
+      "deployment": "deepseek/deepseek-flash"
+    },
+    "kimi-k3.1-pro": {
+      "account": "moonshotai",
+      "lane": "api",
+      "deployment": "moonshotai/kimi-k3.1-pro"
+    },
+    "groq-gpt-oss-120b": {
+      "account": "groq",
+      "lane": "api",
+      "deployment": "groq/openai/gpt-oss-120b"
+    },
+    "groq-qwen3.8-27b": {
+      "account": "groq",
+      "lane": "api",
+      "deployment": "groq/qwen/qwen3.8-27b"
+    },
+    "or-qwen3.8-max": {
+      "account": "openrouter",
+      "lane": "api",
+      "deployment": "openrouter/qwen/qwen3.8-max-0902"
+    },
+    "or-glm-5.3": {
+      "account": "openrouter",
+      "lane": "api",
+      "deployment": "openrouter/z-ai/glm-5.3"
+    },
+    "or-llama-4-maverick": {
+      "account": "openrouter",
+      "lane": "api",
+      "deployment": "openrouter/meta-llama/llama-4-maverick"
+    },
+    "mistral-large": {
+      "account": "mistral",
+      "lane": "api",
+      "deployment": "mistral/mistral-large-latest"
+    },
+    "magistral-medium": {
+      "account": "mistral",
+      "lane": "api",
+      "deployment": "mistral/magistral-medium-latest"
+    },
+    "aieval-openai41": {
+      "account": "openai",
+      "lane": "api",
+      "deployment": "openai/gpt-4.1-mini-2025-04-14"
+    },
+    "aieval-openai54": {
+      "account": "openai",
+      "lane": "api",
+      "deployment": "openai/gpt-5.4-mini-2026-03-17"
+    },
+    "aieval-haiku45": {
+      "account": "anthropic",
+      "lane": "api",
+      "deployment": "anthropic/claude-haiku-4-5-20251001"
+    },
+    "aieval-sonnet46": {
+      "account": "anthropic",
+      "lane": "api",
+      "deployment": "anthropic/claude-sonnet-4-6"
+    },
+    "aieval-google31": {
+      "account": "google",
+      "lane": "api",
+      "deployment": "google/gemini-3.1-flash-lite"
+    },
+    "aieval-groq20": {
+      "account": "groq",
+      "lane": "api",
+      "deployment": "groq/openai/gpt-oss-20b"
+    },
+    "aieval-ministral3": {
+      "account": "mistral",
+      "lane": "api",
+      "deployment": "mistral/ministral-3b-2512"
+    },
+    "aieval-gemma4": {
+      "account": "openrouter",
+      "lane": "api",
+      "deployment": "openrouter/google/gemma-4-31b-it:free"
+    },
+    "local-qwen": {
+      "account": "local",
+      "lane": "loopback",
+      "deployment": "local/qwen2.5-0.5b-instruct"
+    },
+    "gpt-6.3-astra": {
+      "account": "openai-plan",
+      "lane": "codex-cli",
+      "deployment": "openai/gpt-6.3-astra",
+      "can": {
+        "efforts": []
+      }
+    },
+    "gpt-6.3-astra-api": {
+      "account": "openai",
+      "lane": "api",
+      "deployment": "openai/gpt-6.3-astra"
+    },
+    "gpt-5.6-luna": {
+      "account": "openai-plan",
+      "lane": "codex-cli",
+      "deployment": "openai/gpt-5.6-luna",
+      "can": {
+        "efforts": []
+      }
+    },
+    "claude-sonnet-5-6-api": {
+      "account": "anthropic",
+      "lane": "api",
+      "deployment": "anthropic/claude-sonnet-5-6"
+    },
+    "claude-opus-5-6-api": {
+      "account": "anthropic",
+      "lane": "api",
+      "deployment": "anthropic/claude-opus-5-6"
+    },
+    "gemini-4-neon": {
+      "account": "google",
+      "lane": "api",
+      "deployment": "google/gemini-4-neon"
+    },
+    "gpt-6.1-terra-api": {
+      "account": "openai",
+      "lane": "api",
+      "deployment": "openai/gpt-6.1-terra"
+    }
+  }
+}

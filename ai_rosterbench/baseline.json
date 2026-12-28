@@ -1,0 +1,727 @@
+{
+  "activities": {
+    "agent": {
+      "cases": 6,
+      "description": "Actions accepted and task completed in a simulated dialogue",
+      "groups": [
+        {
+          "invalid_overlap": {
+            "demo-cedar": 1,
+            "demo-fern": 1
+          },
+          "members": [
+            "demo-cedar",
+            "demo-fern"
+          ],
+          "union": 6
+        },
+        {
+          "invalid_overlap": {
+            "demo-cedar": 1,
+            "demo-reed": 0
+          },
+          "members": [
+            "demo-cedar",
+            "demo-reed"
+          ],
+          "union": 5
+        },
+        {
+          "invalid_overlap": {
+            "demo-birch": 1,
+            "demo-cedar": 0
+          },
+          "members": [
+            "demo-cedar",
+            "demo-birch"
+          ],
+          "union": 5
+        },
+        {
+          "invalid_overlap": {
+            "demo-fern": 0,
+            "demo-reed": 1
+          },
+          "members": [
+            "demo-fern",
+            "demo-reed"
+          ],
+          "union": 5
+        },
+        {
+          "invalid_overlap": {
+            "demo-birch": 2,
+            "demo-fern": 1
+          },
+          "members": [
+            "demo-fern",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "invalid_overlap": {
+            "demo-birch": 2,
+            "demo-reed": 1
+          },
+          "members": [
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern",
+            "demo-reed"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 6
+        }
+      ],
+      "panel": 2,
+      "scores": {
+        "demo-birch": {
+          "passed": 4,
+          "scored": 6
+        },
+        "demo-cedar": {
+          "passed": 4,
+          "scored": 6
+        },
+        "demo-fern": {
+          "passed": 5,
+          "scored": 6
+        },
+        "demo-reed": {
+          "passed": 3,
+          "scored": 6
+        }
+      }
+    },
+    "instructions": {
+      "cases": 6,
+      "description": "All instructions satisfied",
+      "groups": [
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-reed"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-reed"
+          ],
+          "union": 4
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern",
+            "demo-reed"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 6
+        }
+      ],
+      "panel": 5,
+      "scores": {
+        "demo-birch": {
+          "passed": 4,
+          "scored": 6
+        },
+        "demo-cedar": {
+          "passed": 4,
+          "scored": 6
+        },
+        "demo-fern": {
+          "passed": 4,
+          "scored": 6
+        },
+        "demo-reed": {
+          "passed": 2,
+          "scored": 6
+        }
+      }
+    },
+    "python": {
+      "cases": 6,
+      "description": "Raw submission passes the example checks",
+      "groups": [
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern"
+          ],
+          "union": 4
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-reed"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-birch"
+          ],
+          "union": 4
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-reed"
+          ],
+          "union": 4
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-birch"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern",
+            "demo-reed"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern",
+            "demo-birch"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 6
+        }
+      ],
+      "panel": 6,
+      "scores": {
+        "demo-birch": {
+          "passed": 4,
+          "scored": 6
+        },
+        "demo-cedar": {
+          "passed": 3,
+          "scored": 6
+        },
+        "demo-fern": {
+          "passed": 3,
+          "scored": 6
+        },
+        "demo-reed": {
+          "passed": 2,
+          "scored": 6
+        }
+      }
+    },
+    "python_clean": {
+      "cases": 6,
+      "description": "Same submission after formatting cleanup",
+      "groups": [
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-reed"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-birch"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-reed"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern",
+            "demo-reed"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 6
+        }
+      ],
+      "panel": 7,
+      "scores": {
+        "demo-birch": {
+          "passed": 5,
+          "scored": 6
+        },
+        "demo-cedar": {
+          "passed": 5,
+          "scored": 6
+        },
+        "demo-fern": {
+          "passed": 5,
+          "scored": 6
+        },
+        "demo-reed": {
+          "passed": 4,
+          "scored": 6
+        }
+      }
+    },
+    "reasoning": {
+      "cases": 6,
+      "description": "Correct answer in the required format",
+      "groups": [
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-reed"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-birch"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-reed"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern",
+            "demo-reed"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 6
+        }
+      ],
+      "panel": 3,
+      "scores": {
+        "demo-birch": {
+          "passed": 3,
+          "scored": 6
+        },
+        "demo-cedar": {
+          "passed": 3,
+          "scored": 6
+        },
+        "demo-fern": {
+          "passed": 4,
+          "scored": 6
+        },
+        "demo-reed": {
+          "passed": 4,
+          "scored": 6
+        }
+      }
+    },
+    "reasoning_correct": {
+      "cases": 6,
+      "description": "Correct answer regardless of format",
+      "groups": [
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-reed"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-reed"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern",
+            "demo-reed"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 6
+        },
+        {
+          "members": [
+            "demo-fern",
+            "demo-reed",
+            "demo-birch"
+          ],
+          "union": 6
+        }
+      ],
+      "panel": 4,
+      "scores": {
+        "demo-birch": {
+          "passed": 4,
+          "scored": 6
+        },
+        "demo-cedar": {
+          "passed": 5,
+          "scored": 6
+        },
+        "demo-fern": {
+          "passed": 4,
+          "scored": 6
+        },
+        "demo-reed": {
+          "passed": 5,
+          "scored": 6
+        }
+      }
+    },
+    "state": {
+      "cases": 6,
+      "description": "Correct state, timeout handling and explicit finish",
+      "groups": [
+        {
+          "invalid_overlap": {
+            "demo-cedar": 1,
+            "demo-fern": 0
+          },
+          "members": [
+            "demo-cedar",
+            "demo-fern"
+          ],
+          "union": 5
+        },
+        {
+          "invalid_overlap": {
+            "demo-cedar": 1,
+            "demo-reed": 1
+          },
+          "members": [
+            "demo-cedar",
+            "demo-reed"
+          ],
+          "union": 6
+        },
+        {
+          "invalid_overlap": {
+            "demo-fern": 0,
+            "demo-reed": 0
+          },
+          "members": [
+            "demo-fern",
+            "demo-reed"
+          ],
+          "union": 5
+        },
+        {
+          "members": [
+            "demo-cedar",
+            "demo-fern",
+            "demo-reed"
+          ],
+          "union": 6
+        }
+      ],
+      "panel": 1,
+      "scores": {
+        "demo-birch": {
+          "passed": 2,
+          "scored": 2
+        },
+        "demo-cedar": {
+          "passed": 4,
+          "scored": 6
+        },
+        "demo-fern": {
+          "passed": 4,
+          "scored": 6
+        },
+        "demo-reed": {
+          "passed": 3,
+          "scored": 6
+        }
+      }
+    }
+  },
+  "configurations": {
+    "demo-birch": {
+      "effort": "fixed",
+      "kind": "agent_cli",
+      "model": "demo-birch",
+      "provider": "demo-hill"
+    },
+    "demo-cedar": {
+      "effort": "fixed",
+      "kind": "remote_api",
+      "model": "demo-cedar",
+      "provider": "demo-grove"
+    },
+    "demo-fern": {
+      "effort": "fixed",
+      "kind": "remote_api",
+      "model": "demo-fern",
+      "provider": "demo-grove"
+    },
+    "demo-reed": {
+      "effort": "fixed",
+      "kind": "local_model",
+      "model": "demo-reed",
+      "provider": "demo-pond"
+    }
+  },
+  "qualified": [],
+  "schema": 1,
+  "sources": {
+    "1": "7bdcbb801be4e44295021c1c80e5e30ef4a8b0baf7eeb2ce617aa866cedf8c76",
+    "2": "2852db773af9a7655b72778954b2cf27dcb4b1499a9b3bde229116cd766e6dee",
+    "3": "d77794e5cf2f2ac65f5374e0ddad45cf34e58eb041a61713b3383cb05255b49d",
+    "4": "9334bfd13ad12c89db12b5681c47081ac572e9a768dd3e3dfcd5c810886dd148",
+    "5": "312691e902076ffa0648d9ae92d25509268f8709f2551e98c50c97c097f0718f",
+    "6": "449a63c405dc1f5b615e259b40fbe054c405314c7633a6acdf19d301c0628719",
+    "7": "c356d6c95db6a4ba0189acfcefda94196d4e7d904b2658cd68c3f28ab4f6d6e7"
+  },
+  "status": "synthetic",
+  "version": "synthetic-v1"
+}

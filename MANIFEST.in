@@ -1,0 +1,9 @@
+# Include only the standalone guide, examples and public API tests.
+prune tests
+include README.md sources.json uv.lock
+include examples/*.toml
+include tests/*.py
+include README.*.md CHANGELOG.md CITATION.cff CODE_OF_CONDUCT.md CONTRIBUTING.md SECURITY.md
+include docs/plan.svg
+include AGENTS.md
+recursive-include .github *.yml *.md

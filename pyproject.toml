@@ -1,0 +1,58 @@
+[project]
+name = "ai-rosterbench"
+version = "0.1.0"
+description = "Compare AI configurations, plan experiments and manage model and agent access"
+keywords = ["model-evaluation", "agent-benchmarks", "experimental-design", "reproducibility", "mcp"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.14,<3.15"
+dependencies = [
+  "pydantic==2.14.4", "pydantic-ai-slim[openai]==2.70.0",
+  "openai==3.76.1", "httpx2==2.18.2", "genai-prices==0.4.1",
+  "secretstorage==3.5.0; sys_platform == 'linux'"
+]
+
+[project.scripts]
+rosterbench = "ai_rosterbench.cli:main"
+aieval = "aieval.cli:entry"
+
+# The core does not download data, install NLP libraries or start a server.
+[project.optional-dependencies]
+bench = ["absl-py", "immutabledict", "langdetect", "nltk>=3.9.2"]
+mcp = ["mcp==2.3.0"]
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-m", "not integration"]
+markers = ["integration: requires the pinned public datasets in data/"]
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
+
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ai_rosterbench", "aieval", "aieval.access"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+"aieval.access" = ["lanes.toml", "data/*.json", "LICENSE", "NOTICE"]
+"ai_rosterbench" = ["baseline.json", "skills/ai-rosterbench/LICENSE", "skills/ai-rosterbench/SKILL.md", "skills/ai-rosterbench/agents/openai.yaml"]
+
+# The research lock targets POSIX for file locking and the Linux test harness.
+# Wheel installers resolve their own environment from the package metadata.
+[tool.uv]
+environments = ["sys_platform != 'win32'"]

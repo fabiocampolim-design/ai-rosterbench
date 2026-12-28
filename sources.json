@@ -1,0 +1,72 @@
+{
+  "HumanEval.jsonl.gz": {
+    "url": "https://raw.githubusercontent.com/openai/human-eval/b9453e8f1865df0a0057a1383767caa400acfbcf/data/HumanEval.jsonl.gz",
+    "sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+    "size": 44877
+  },
+  "evaluation_lib.py": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/b58316bfe718ba898b4a6f332624186b17140061/instruction_following_eval/evaluation_lib.py",
+    "sha256": "35decc06000718487f44d7deafa6d3f48a8ec0886281edf40162c0265b7d248c",
+    "size": 6984
+  },
+  "example_model_solutions.jsonl": {
+    "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/example_model_solutions.jsonl",
+    "sha256": "4bc62db838f8418365d51c627bd66294cbdca9fb7f01519cb13f0dce8c51580b",
+    "size": 2563513
+  },
+  "input_data.jsonl": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/b58316bfe718ba898b4a6f332624186b17140061/instruction_following_eval/data/input_data.jsonl",
+    "sha256": "67ffeee0fcb87c317c5b08a2de85557b4a7e96ada6178aa645b4954fe4b53d49",
+    "size": 207111
+  },
+  "input_response_data_gpt4_20231107_145030.jsonl": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/b58316bfe718ba898b4a6f332624186b17140061/instruction_following_eval/data/input_response_data_gpt4_20231107_145030.jsonl",
+    "sha256": "0cff1d1469b774e80296bee20ca696894df35f3c6d6539f2c886d67c07599dcb",
+    "size": 830335
+  },
+  "instructions.py": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/b58316bfe718ba898b4a6f332624186b17140061/instruction_following_eval/instructions.py",
+    "sha256": "60e086f5342a03ce8e18b64bbcccf86308f523c08aa826707a562150a52f3edf",
+    "size": 55162
+  },
+  "instructions_registry.py": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/b58316bfe718ba898b4a6f332624186b17140061/instruction_following_eval/instructions_registry.py",
+    "sha256": "ec92d72c264f6d906978613085db262356174300370a3fffe6fefd5969ce9cfc",
+    "size": 7240
+  },
+  "instructions_util.py": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/b58316bfe718ba898b4a6f332624186b17140061/instruction_following_eval/instructions_util.py",
+    "sha256": "a73797261eee5bf447e279d82a2b700b1bdd3cb1193412dbab1270a85832bc6b",
+    "size": 19538
+  },
+  "punkt_tab.zip": {
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/tokenizers/punkt_tab.zip",
+    "sha256": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+    "size": 4319076
+  },
+  "tau.tar.gz": {
+    "url": "https://codeload.github.com/sierra-research/tau-bench/tar.gz/59a200c6d575d595120f1cb70fea53cef0632f6b",
+    "sha256": "03ba20e51590dd5f117bcb8b209f02c90035a44a0d2456da21b20eed6cf2322c",
+    "size": 6836498
+  },
+  "test.jsonl": {
+    "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl",
+    "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "size": 749738
+  },
+  "input_2023.jsonl": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/b7f222394aeb06af2f8f8511b910bf8a413f9339/instruction_following_eval/data/input_data.jsonl",
+    "sha256": "86ea91641ee9e6b891330f3f019e82c481abddbdea5945106df1dfe59757fbc2",
+    "size": 207112
+  },
+  "tau-env.tar.gz": {
+    "url": "https://codeload.github.com/sierra-research/tau-bench/tar.gz/5e203de95702e5752e1c536b093688db66f18a63",
+    "sha256": "c841932b1468460e8d2a2f059975f237876cd71f242bcb5b78205c08b2097fb1",
+    "size": 845267
+  },
+  "bbh.tar.gz": {
+    "url": "https://codeload.github.com/suzgunmirac/BIG-Bench-Hard/tar.gz/9ee07bd481feebf959a6b59d61ea57bdcf30964d",
+    "sha256": "0bb15e11935747f7cfa42ef2e02254b70f9c9e545f6dabfd374dec3b6ba95bbc",
+    "size": 3657886
+  }
+}

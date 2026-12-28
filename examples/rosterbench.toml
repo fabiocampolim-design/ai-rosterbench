@@ -1,0 +1,5 @@
+# Fictional participants in the offline example only.
+providers = ["demo-grove"]
+preferred = ["demo-fern"]
+local_only = false
+different_providers = false

@@ -1,0 +1,13 @@
+AI RosterBench
+Licensed under the Apache License, Version 2.0.
+
+The original package and Agent Skill are distributed under the terms in LICENSE.
+The connector incorporates registry, transport and validation code from an
+earlier implementation by the same rights holder. See aieval/access/NOTICE
+for the authorized public credit and aieval/access/LICENSE for its terms.
+Changes include managed approvals, receipt accounting, private audit capture,
+campaign integration and the AI RosterBench interface.
+
+Dependencies, model software, benchmark datasets and external source archives
+remain subject to their respective licenses and terms. References and hashes
+in this distribution do not grant rights to download or redistribute them.

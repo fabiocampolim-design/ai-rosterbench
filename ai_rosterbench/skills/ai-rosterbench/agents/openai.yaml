@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI RosterBench"
+  short_description: "Compare AI configurations and plan offline evaluations"
+  default_prompt: "Use $ai-rosterbench to compare the available evidence and propose the next offline screening panel."

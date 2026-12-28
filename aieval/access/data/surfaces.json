@@ -1,0 +1,124 @@
+[
+  {
+    "surface": "OpenAI API",
+    "kind": "api",
+    "provider": "openai",
+    "lane": "api"
+  },
+  {
+    "surface": "ChatGPT",
+    "kind": "product"
+  },
+  {
+    "surface": "Codex CLI",
+    "kind": "agent",
+    "provider": "openai",
+    "lane": "codex-cli"
+  },
+  {
+    "surface": "Claude API",
+    "kind": "api",
+    "provider": "anthropic",
+    "lane": "api"
+  },
+  {
+    "surface": "Claude app",
+    "kind": "product"
+  },
+  {
+    "surface": "Claude Code",
+    "kind": "agent",
+    "provider": "anthropic",
+    "lane": "claude-cli"
+  },
+  {
+    "surface": "Gemini API",
+    "kind": "api",
+    "provider": "google",
+    "lane": "api"
+  },
+  {
+    "surface": "Antigravity",
+    "kind": "agent"
+  },
+  {
+    "surface": "Gemini app",
+    "kind": "product"
+  },
+  {
+    "surface": "Gemini CLI",
+    "kind": "agent"
+  },
+  {
+    "surface": "DeepSeek API",
+    "kind": "api",
+    "provider": "deepseek",
+    "lane": "api"
+  },
+  {
+    "surface": "DeepSeek chat",
+    "kind": "product"
+  },
+  {
+    "surface": "Kimi API",
+    "kind": "api",
+    "provider": "moonshotai",
+    "lane": "api"
+  },
+  {
+    "surface": "Kimi Code CLI",
+    "kind": "agent"
+  },
+  {
+    "surface": "Kimi chat",
+    "kind": "product"
+  },
+  {
+    "surface": "Qwen via Model Studio",
+    "kind": "api"
+  },
+  {
+    "surface": "Qwen Code",
+    "kind": "agent"
+  },
+  {
+    "surface": "Qwen chat",
+    "kind": "product"
+  },
+  {
+    "surface": "OpenRouter",
+    "kind": "gateway",
+    "provider": "openrouter",
+    "lane": "api"
+  },
+  {
+    "surface": "GroqCloud",
+    "kind": "api",
+    "provider": "groq",
+    "lane": "api"
+  },
+  {
+    "surface": "OpenCode",
+    "kind": "agent"
+  },
+  {
+    "surface": "Qwen2.5-0.5B-Instruct Q4_K_M",
+    "kind": "local",
+    "provider": "local",
+    "lane": "loopback"
+  },
+  {
+    "surface": "Workers AI",
+    "kind": "api"
+  },
+  {
+    "surface": "Mistral API",
+    "kind": "api",
+    "provider": "mistral",
+    "lane": "api"
+  },
+  {
+    "surface": "Perplexity app",
+    "kind": "product"
+  }
+]

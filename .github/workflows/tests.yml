@@ -1,0 +1,41 @@
+name: Standalone checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYDANTIC_AI_NO_BANNER: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install locked dependencies
+        run: |
+          python -m pip install uv==0.13.8
+          uv sync --locked --all-extras
+      - name: Check the standalone source with synthetic inputs
+        run: |
+          .venv/bin/ruff check ai_rosterbench aieval tests setup.py
+          .venv/bin/ruff format --check ai_rosterbench aieval tests setup.py
+          .venv/bin/python -m pytest -q
+          .venv/bin/rosterbench plan examples/factors.toml -q
+          printf 'Name a color.' | .venv/bin/rosterbench access simulate local-qwen
+      - name: Build and smoke test the core wheel outside the source tree
+        run: |
+          uv build
+          uv venv "$RUNNER_TEMP/core"
+          uv pip install --python "$RUNNER_TEMP/core/bin/python" dist/*.whl
+          cd "$RUNNER_TEMP"
+          core/bin/rosterbench routes -q
+          core/bin/rosterbench skill

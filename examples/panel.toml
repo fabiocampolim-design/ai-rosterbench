@@ -1,0 +1,5 @@
+# Every route sees the common anchor and one rotating suite.
+routes = ["local-qwen", "aieval-groq20", "aieval-openai41", "aieval-google31"]
+suites = ["bbh", "ifeval", "tau-retail"]
+anchor = "bbh"
+per_route = 2

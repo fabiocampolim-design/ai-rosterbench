@@ -1,0 +1,8 @@
+# Keep factor names, levels and their order fixed for a repeatable design.
+strength = 2
+[factors]
+complexity = ["simple", "complex"]
+evidence = ["complete", "incomplete"]
+consistency = ["consistent", "conflict"]
+wording = ["direct", "indirect"]
+variant = ["original", "modified"]

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite AI RosterBench if it contributes to your evaluation. Include the exact revision and protocol used."
+title: AI RosterBench
+type: software
+authors:
+  - name: AI RosterBench contributors
+version: "0.1.0"
+date-released: "2026-12-28"
+license: Apache-2.0
+abstract: "A Python toolkit for comparing model and agent workflows, designing evaluation panels and preserving evidence for reproducible scoring."
+keywords:
+  - model evaluation
+  - agent benchmarks
+  - experimental design
+  - reproducibility
